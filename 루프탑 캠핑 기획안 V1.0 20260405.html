@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>호텔 루프탑 캠핑 사업 기획안 v2</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F7F4EF;
+  --paper:#FFFEFB;
+  --ink:#1A1714;
+  --ink2:#4A4438;
+  --muted:#9A8E7C;
+  --border:#E4DDD0;
+  --border2:#D4C9B8;
+  --night:#14110E;
+  --night2:#1E1A15;
+  --night3:#282218;
+  --amber:#D4780A;
+  --amber-bg:#FFF8EC;
+  --amber-border:rgba(212,120,10,0.18);
+  --amber-light:#F0A030;
+  --green:#2A8A55;
+  --green-bg:#F0FAF4;
+  --red:#C04040;
+  --red-bg:#FDF2F2;
+  --blue:#2A62A8;
+  --blue-bg:#EEF3FB;
+  --stone:#6B6050;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);font-family:'Noto Sans KR',sans-serif;color:var(--ink);line-height:1.7}
+
+/* ── 커버 ── */
+.cover{
+  background:var(--night);
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:64px 60px;
+  position:relative;overflow:hidden;
+}
+.cover-noise{
+  position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;opacity:0.6;
+}
+.cover-glow{
+  position:absolute;bottom:-100px;right:-80px;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(212,120,10,0.18) 0%,transparent 70%);
+  pointer-events:none;
+}
+.cover-glow2{
+  position:absolute;top:-60px;left:20%;
+  width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(212,120,10,0.06) 0%,transparent 70%);
+  pointer-events:none;
+}
+.cover-label{
+  font-size:11px;font-weight:700;letter-spacing:4px;
+  color:var(--amber);text-transform:uppercase;margin-bottom:32px;
+}
+.cover-title{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(52px,9vw,110px);
+  line-height:0.92;color:#F5EFE4;
+  margin-bottom:24px;
+}
+.cover-title em{color:var(--amber);font-style:italic}
+.cover-sub{
+  font-size:16px;color:rgba(245,239,228,0.5);
+  margin-bottom:48px;font-weight:300;letter-spacing:0.5px;
+}
+.cover-meta{
+  display:flex;gap:32px;flex-wrap:wrap;
+  border-top:1px solid rgba(255,255,255,0.08);
+  padding-top:28px;
+}
+.cover-meta-item{font-size:12px}
+.cover-meta-item .cl{color:rgba(245,239,228,0.35);margin-bottom:4px;letter-spacing:1px;font-size:10px;text-transform:uppercase}
+.cover-meta-item .cv{color:var(--amber-light);font-weight:700}
+
+/* ── 네비 ── */
+.nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(247,244,239,0.96);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  display:flex;gap:0;overflow-x:auto;
+  padding:0 60px;
+}
+.nav-btn{
+  background:none;border:none;border-bottom:2px solid transparent;
+  color:var(--muted);font-family:'Noto Sans KR',sans-serif;
+  font-size:12px;font-weight:600;padding:14px 16px;
+  cursor:pointer;white-space:nowrap;transition:all 0.18s;
+}
+.nav-btn:hover,.nav-btn.on{color:var(--amber);border-bottom-color:var(--amber)}
+
+/* ── 콘텐츠 ── */
+.wrap{max-width:1020px;margin:0 auto;padding:0 60px 120px}
+
+/* ── 섹션 ── */
+.sec{padding-top:72px}
+.eyebrow{
+  font-size:10px;font-weight:700;letter-spacing:3.5px;
+  color:var(--amber);text-transform:uppercase;margin-bottom:10px;
+}
+.sec-h{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(26px,4vw,36px);color:var(--ink);
+  margin-bottom:8px;line-height:1.2;
+}
+.sec-p{font-size:13px;color:var(--muted);margin-bottom:32px;line-height:1.8}
+.rule{height:1px;background:linear-gradient(90deg,var(--amber) 0%,var(--border) 25%,transparent 80%);margin-bottom:32px;opacity:0.5}
+
+/* ── 카드 ── */
+.card{background:var(--paper);border:1px solid var(--border);border-radius:16px;padding:28px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+@media(max-width:700px){.g2,.g3{grid-template-columns:1fr}}
+
+/* ── 다크 카드 ── */
+.dark-card{
+  background:var(--night2);border:1px solid rgba(255,255,255,0.06);
+  border-radius:16px;padding:28px;
+}
+.dark-card .dc-label{font-size:10px;letter-spacing:2.5px;color:var(--amber);font-weight:700;margin-bottom:10px;text-transform:uppercase}
+.dark-card .dc-val{font-family:'DM Serif Display',serif;font-size:38px;color:#F5EFE4;line-height:1}
+.dark-card .dc-unit{font-size:14px;color:rgba(245,239,228,0.5);margin-left:4px}
+.dark-card .dc-note{font-size:11px;color:rgba(245,239,228,0.35);margin-top:10px;line-height:1.7}
+
+/* ── 구분선 ── */
+.divider{height:1px;background:var(--border);margin:28px 0}
+
+/* ── 컨셉 박스 ── */
+.concept{
+  background:var(--night);border-radius:20px;
+  padding:48px 44px;margin-bottom:32px;position:relative;overflow:hidden;
+}
+.concept::after{
+  content:'';position:absolute;bottom:-60px;right:-40px;
+  width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(212,120,10,0.12) 0%,transparent 70%);
+}
+.concept .ck{font-size:10px;font-weight:700;letter-spacing:3px;color:var(--amber);text-transform:uppercase;margin-bottom:16px}
+.concept .ch{font-family:'DM Serif Display',serif;font-size:clamp(20px,3vw,28px);color:#F5EFE4;margin-bottom:16px;line-height:1.35}
+.concept .cb{font-size:13px;color:rgba(245,239,228,0.55);line-height:2}
+
+/* ── 타임라인 (가로) ── */
+.phase-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;margin-bottom:32px}
+.phase-row::before{
+  content:'';position:absolute;top:20px;left:calc(1/6 * 100%);right:calc(1/6 * 100%);
+  height:2px;background:linear-gradient(90deg,var(--amber),var(--border2));z-index:0;
+}
+.phase-item{padding:0 16px;text-align:center;position:relative;z-index:1}
+.phase-dot{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--amber);color:#fff;
+  font-family:'DM Serif Display',serif;font-size:18px;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 14px;box-shadow:0 0 0 6px var(--bg);
+}
+.phase-dot.dim{background:var(--border2);color:var(--muted)}
+.phase-label{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--amber);margin-bottom:6px;text-transform:uppercase}
+.phase-label.dim{color:var(--muted)}
+.phase-title{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.phase-body{font-size:11px;color:var(--muted);line-height:1.8}
+
+/* ── 수익 테이블 ── */
+.rev-table{width:100%;border-collapse:collapse}
+.rev-table th{
+  background:var(--night);color:rgba(245,239,228,0.6);
+  font-size:10px;font-weight:700;letter-spacing:1.5px;
+  padding:12px 16px;text-align:left;
+}
+.rev-table td{
+  font-size:13px;padding:12px 16px;
+  border-bottom:1px solid var(--border);
+  vertical-align:middle;
+}
+.rev-table tr:last-child td{border-bottom:none}
+.rev-table tr:hover td{background:var(--amber-bg)}
+.rev-table td.r{text-align:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.rev-table td.em{color:var(--amber);font-weight:700}
+.rev-table .total-row td{background:var(--amber-bg);font-weight:700;font-size:14px}
+
+/* ── 전략 아이템 ── */
+.strat-item{
+  display:flex;gap:16px;
+  padding:20px 0;border-bottom:1px solid var(--border);
+}
+.strat-item:last-child{border-bottom:none}
+.strat-num{
+  font-family:'DM Serif Display',serif;font-size:32px;
+  color:var(--border2);line-height:1;flex-shrink:0;width:36px;
+}
+.strat-body{flex:1}
+.strat-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.strat-desc{font-size:12px;color:var(--ink2);line-height:1.9}
+.strat-desc li{padding-left:16px;position:relative;margin-bottom:3px}
+.strat-desc li::before{content:'→';position:absolute;left:0;color:var(--amber);font-size:11px;top:1px}
+
+/* ── 리스크 ── */
+.risk-item{
+  border-radius:12px;padding:18px 20px;margin-bottom:12px;
+  border-left:3px solid;
+}
+.risk-item.high{background:var(--red-bg);border-color:var(--red)}
+.risk-item.mid{background:var(--amber-bg);border-color:var(--amber)}
+.risk-item.low{background:var(--green-bg);border-color:var(--green)}
+.risk-hd{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.risk-tag{font-size:9px;font-weight:700;letter-spacing:2px;padding:2px 8px;border-radius:99px;text-transform:uppercase}
+.risk-tag.high{background:rgba(192,64,64,0.12);color:var(--red)}
+.risk-tag.mid{background:rgba(212,120,10,0.12);color:var(--amber)}
+.risk-tag.low{background:rgba(42,138,85,0.12);color:var(--green)}
+.risk-title{font-size:14px;font-weight:700;color:var(--ink)}
+.risk-body{font-size:12px;color:var(--ink2);line-height:1.9}
+.risk-sol{margin-top:10px;font-size:12px;color:var(--green);padding-top:10px;border-top:1px solid rgba(42,138,85,0.12)}
+.risk-sol::before{content:'대책 → ';font-weight:700}
+
+/* ── 확장 모델 ── */
+.expand-row{display:flex;gap:0;align-items:stretch;margin-bottom:16px}
+.expand-box{
+  flex:1;padding:24px 20px;
+  border:1px solid var(--border);background:var(--paper);
+}
+.expand-box:first-child{border-radius:14px 0 0 14px;border-right:none}
+.expand-box:last-child{border-radius:0 14px 14px 0}
+.expand-box.mid{border-right:none;background:var(--amber-bg);border-color:var(--amber-border)}
+.expand-box .eb-label{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--muted);margin-bottom:8px;text-transform:uppercase}
+.expand-box.mid .eb-label{color:var(--amber)}
+.expand-box .eb-title{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.expand-box .eb-body{font-size:12px;color:var(--ink2);line-height:1.8}
+
+/* ── 체크리스트 ── */
+.chk-item{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:12px 0;border-bottom:1px solid var(--border);
+}
+.chk-item:last-child{border-bottom:none}
+.chk-icon{font-size:16px;flex-shrink:0;margin-top:2px}
+.chk-body{flex:1}
+.chk-title{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:3px}
+.chk-desc{font-size:12px;color:var(--muted);line-height:1.7}
+
+/* ── 태그 ── */
+.tag{display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:99px}
+.tag-amber{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-border)}
+.tag-green{background:var(--green-bg);color:var(--green);border:1px solid rgba(42,138,85,0.15)}
+.tag-muted{background:var(--border);color:var(--muted)}
+
+/* ── 파이널 ── */
+.final{
+  background:var(--night);border-radius:20px;
+  padding:48px 44px;text-align:center;margin-top:48px;
+}
+.final-q{font-family:'DM Serif Display',serif;font-style:italic;font-size:clamp(16px,2.5vw,22px);color:rgba(245,239,228,0.7);line-height:1.6;max-width:600px;margin:0 auto 20px}
+.final-em{color:var(--amber-light)}
+
+/* 반응형 */
+@media(max-width:700px){
+  .cover{padding:48px 28px}
+  .wrap{padding:0 28px 80px}
+  .nav{padding:0 16px}
+  .phase-row{grid-template-columns:1fr;gap:24px}
+  .phase-row::before{display:none}
+  .expand-row{flex-direction:column}
+  .expand-box:first-child{border-radius:14px 14px 0 0;border-right:1px solid var(--border);border-bottom:none}
+  .expand-box:last-child{border-radius:0 0 14px 14px}
+  .expand-box.mid{border-right:1px solid var(--amber-border);border-bottom:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ── 커버 ── -->
+<div class="cover">
+  <div class="cover-noise"></div>
+  <div class="cover-glow"></div>
+  <div class="cover-glow2"></div>
+  <div class="cover-label">Business Plan — Revised v2</div>
+  <h1 class="cover-title">Hotel<br><em>Rooftop</em><br>Camp</h1>
+  <p class="cover-sub">호텔 루프탑 캠핑 데이익스피리언스 사업 기획안</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <div class="cl">운영 형태</div>
+      <div class="cv">데이 익스피리언스 (숙박 X)</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cl">1차 타겟</div>
+      <div class="cv">호텔 운영 건물 루프탑</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cl">파일럿</div>
+      <div class="cv">돈깨비 대표 호텔</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cl">세팅 예산</div>
+      <div class="cv">텐트 1동 300만원 이하</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── 네비 ── -->
+<nav class="nav" id="nav">
+  <button class="nav-btn on" onclick="go('concept')">개요</button>
+  <button class="nav-btn" onclick="go('model')">비즈니스 모델</button>
+  <button class="nav-btn" onclick="go('revenue')">수익 구조</button>
+  <button class="nav-btn" onclick="go('strategy')">핵심 전략</button>
+  <button class="nav-btn" onclick="go('risk')">리스크</button>
+  <button class="nav-btn" onclick="go('expand')">확장 계획</button>
+  <button class="nav-btn" onclick="go('action')">실행 순서</button>
+</nav>
+
+<div class="wrap">
+
+<!-- ── 01 개요 ── -->
+<div class="sec" id="sec-concept">
+  <div class="eyebrow">01 — Concept</div>
+  <h2 class="sec-h">이건 캠핑장이 아니다</h2>
+  <p class="sec-p">호텔 옥상을 무대로, 도심에서 불멍·캠핑 감성을 낮 시간에 경험하는 완전히 새로운 서비스</p>
+  <div class="rule"></div>
+
+  <div class="concept">
+    <div class="ck">Core Concept</div>
+    <div class="ch">
+      "이번 주말엔 캠핑 못 가도 —<br>
+      오늘 저녁, 옥상에서 불 피우면 되니까"
+    </div>
+    <div class="cb">
+      <strong style="color:rgba(245,239,228,0.85)">핵심 타깃은 캠핑을 이미 아는 사람이다.</strong><br>
+      매주 캠핑을 가고 싶지만 현실적으로 불가능한 찐 캠퍼들 — 장비도 있고 감성도 알지만, 이번 주는 못 간다.<br>
+      그 사람들이 주말 저녁 2~3시간 만에 캠핑을 충전할 수 있는 공간이 이 서비스다.<br>
+      세팅 퀄리티가 "찐 캠퍼가 봐도 인정하는 수준"이어야 한다는 게 여기서 나온다.<br><br>
+      동시에, <strong style="color:rgba(245,239,228,0.85)">캠핑 미경험자에게는 첫 경험</strong>이 된다.<br>
+      준비 없이도 텐트·불멍·캠핑 요리를 처음으로 제대로 느낄 수 있는 공간.<br>
+      둘 다 잡는다 — 찐 캠퍼는 "이거 진짜다"로, 미경험자는 "캠핑이 이런 거구나"로.
+    </div>
+  </div>
+
+  <div class="g3">
+    <div class="card" style="border-top:3px solid var(--amber)">
+      <div style="font-size:24px;margin-bottom:12px">🏕️</div>
+      <div style="font-size:11px;color:var(--amber);font-weight:700;letter-spacing:1px;margin-bottom:6px">TARGET A — 찐 캠퍼</div>
+      <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:8px">"이번 주는 못 가는" 캠퍼</div>
+      <div style="font-size:12px;color:var(--ink2);line-height:1.8">장비도 있고 캠핑을 사랑하지만 매주는 현실적으로 불가. 주말 저녁 2~3시간으로 캠핑 감성을 충전. 세팅 퀄리티가 이 타깃의 재방문을 결정한다.</div>
+    </div>
+    <div class="card" style="border-top:3px solid var(--amber)">
+      <div style="font-size:24px;margin-bottom:12px">✨</div>
+      <div style="font-size:11px;color:var(--amber);font-weight:700;letter-spacing:1px;margin-bottom:6px">TARGET B — 미경험자</div>
+      <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:8px">"캠핑이 이런 거구나" 첫 경험</div>
+      <div style="font-size:12px;color:var(--ink2);line-height:1.8">준비 없이도 텐트·불멍·장작 요리를 제대로 느낄 수 있는 첫 캠핑. 진입 장벽 없이 캠핑 문화로 입문. SNS 공유 가능성 가장 높은 그룹.</div>
+    </div>
+    <div class="card" style="border-top:3px solid var(--amber)">
+      <div style="font-size:24px;margin-bottom:12px">🔥</div>
+      <div style="font-size:11px;color:var(--amber);font-weight:700;letter-spacing:1px;margin-bottom:6px">QUALITY BAR</div>
+      <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:8px">찐 캠퍼가 인정하는 세팅</div>
+      <div style="font-size:12px;color:var(--ink2);line-height:1.8">세팅 기준을 "찐 캠퍼가 봐도 고개를 끄덕이는 수준"으로 잡는다. 이 기준이 충족되면 미경험자는 자동으로 만족. 장비 퀄리티 타협 없음.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── 02 비즈니스 모델 ── -->
+<div class="sec" id="sec-model">
+  <div class="eyebrow">02 — Business Model</div>
+  <h2 class="sec-h">어떻게 돈을 버나</h2>
+  <p class="sec-p">공간 대여 + 경험 판매 + 옵션 추가의 3단 구조</p>
+  <div class="rule"></div>
+
+  <div class="g2" style="margin-bottom:16px">
+    <div class="card" style="border-left:3px solid var(--amber)">
+      <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--amber);margin-bottom:12px">CORE REVENUE</div>
+      <div style="font-size:15px;font-weight:700;color:var(--ink);margin-bottom:10px">📍 공간 + 경험 이용료</div>
+      <div style="font-size:12px;color:var(--ink2);line-height:2">
+        텐트 1동 기준 시간제 예약 판매.<br>
+        세팅은 미리 완료 — 손님은 오기만 하면 됨.<br>
+        요금제 예시: 2시간 / 4시간 / 일몰 패키지 등으로 구분.
+      </div>
+    </div>
+    <div class="card" style="border-left:3px solid var(--amber)">
+      <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--amber);margin-bottom:12px">ADD-ON REVENUE</div>
+      <div style="font-size:15px;font-weight:700;color:var(--ink);margin-bottom:10px">🍖 F&B 옵션 판매</div>
+      <div style="font-size:12px;color:var(--ink2);line-height:2">
+        고기 구이 세트 / 맥주 패키지 / 불멍 키트 등<br>
+        예약 시 사전 선택 또는 현장 추가 가능.<br>
+        객단가 높이는 핵심 레버.
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:16px">💡 운영 시나리오</div>
+    <div class="divider" style="margin:0 0 16px"></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px">
+      <div style="padding:14px;background:var(--bg);border-radius:10px;border:1px solid var(--border)">
+        <div style="font-size:10px;font-weight:700;color:var(--muted);letter-spacing:1px;margin-bottom:6px">SLOT A</div>
+        <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px">낮 타임 (11~15시)</div>
+        <div style="font-size:11px;color:var(--muted)">피크닉 감성. 브런치 연계. 가족·친구 모임.</div>
+      </div>
+      <div style="padding:14px;background:var(--bg);border-radius:10px;border:1px solid var(--border)">
+        <div style="font-size:10px;font-weight:700;color:var(--muted);letter-spacing:1px;margin-bottom:6px">SLOT B</div>
+        <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px">오후 타임 (15~19시)</div>
+        <div style="font-size:11px;color:var(--muted)">일몰 전 황금타임. 고기 구이 + 불멍 시작.</div>
+      </div>
+      <div style="padding:14px;background:var(--amber-bg);border-radius:10px;border:1px solid var(--amber-border)">
+        <div style="font-size:10px;font-weight:700;color:var(--amber);letter-spacing:1px;margin-bottom:6px">SLOT C ★</div>
+        <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px">일몰 타임 (17~22시)</div>
+        <div style="font-size:11px;color:var(--stone)">가장 인기 예상. 야경 + 불멍. 프리미엄 요금.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:16px 20px;background:var(--blue-bg);border:1px solid rgba(42,98,168,0.12);border-radius:10px;font-size:12px;color:var(--ink2);line-height:1.9">
+    <strong style="color:var(--blue)">📌 호텔 연계 포인트</strong><br>
+    호텔 투숙객에게 루프탑 우선 예약권 제공 → 호텔 객실 경쟁력 상승.<br>
+    호텔 F&B(주방·바)와 연계해 음식 퀄리티 높이면서 별도 주방 허가 부담 최소화.<br>
+    체크인/체크아웃 타임과 루프탑 운영 시간 겹치지 않게 조율.
+  </div>
+</div>
+
+<!-- ── 03 수익 구조 ── -->
+<div class="sec" id="sec-revenue">
+  <div class="eyebrow">03 — Revenue</div>
+  <h2 class="sec-h">수익 구조 시뮬레이션</h2>
+  <p class="sec-p">텐트 2동 / 하루 3타임 / 슬롯당 3만원 / 주말 가동률 90% · 평일 50% 기준</p>
+  <div class="rule"></div>
+
+  <div class="g3" style="margin-bottom:24px">
+    <div class="dark-card">
+      <div class="dc-label">초기 세팅 비용</div>
+      <div class="dc-val">600<span class="dc-unit">만원</span></div>
+      <div class="dc-note">텐트 2동 × 300만원<br>(장비 풀세팅 포함)</div>
+    </div>
+    <div class="dark-card">
+      <div class="dc-label">예상 월 매출</div>
+      <div class="dc-val">460<span class="dc-unit">만원</span></div>
+      <div class="dc-note">이용료 328만 + F&B 131만<br>월 총 이용 109건 기준</div>
+    </div>
+    <div class="dark-card">
+      <div class="dc-label">예상 순이익</div>
+      <div class="dc-val">300<span class="dc-unit">만원</span></div>
+      <div class="dc-note">운영비 150~160만원 차감<br>BEP: 약 2개월</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:16px">수익 구조 — 슬롯당 3만원 / 하루 3타임 / 텐트 2동</div>
+    <table class="rev-table">
+      <thead>
+        <tr>
+          <th>항목</th>
+          <th>산식</th>
+          <th style="text-align:right">월 예상</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>주말 이용료</td>
+          <td style="font-size:12px;color:var(--muted)">8일 × 3타임 × 2동 × 90% × 3만원</td>
+          <td class="r em">130만원</td>
+        </tr>
+        <tr>
+          <td>평일 이용료</td>
+          <td style="font-size:12px;color:var(--muted)">22일 × 3타임 × 2동 × 50% × 3만원</td>
+          <td class="r em">198만원</td>
+        </tr>
+        <tr>
+          <td>F&B 옵션</td>
+          <td style="font-size:12px;color:var(--muted)">109건 × 60% 추가 × 평균 2만원</td>
+          <td class="r em">131만원</td>
+        </tr>
+        <tr>
+          <td>운영비 (인건비·소모품·마케팅)</td>
+          <td style="font-size:12px;color:var(--muted)">파트타임 1명 + 소모품 + 광고</td>
+          <td class="r" style="color:var(--red)">△ 150~160만원</td>
+        </tr>
+        <tr class="total-row">
+          <td colspan="2">💰 월 예상 순이익</td>
+          <td class="r em">약 300만원</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="margin-top:16px;padding:12px 16px;background:var(--amber-bg);border:1px solid var(--amber-border);border-radius:8px;font-size:12px;color:var(--stone);line-height:1.9">
+      📌 <strong style="color:var(--amber)">수익 레버</strong> — 이용료 3만원은 진입 문턱 낮추는 전략. F&B 추가 비율이 실제 객단가를 결정한다.<br>
+      F&B 추가율 60%→80%로 올리면 월 순이익 +40만원 추가. 기념일 프리미엄 패키지(+2만원) 월 10건만 팔아도 +20만원.
+    </div>
+  </div>
+</div>
+
+<!-- ── 04 핵심 전략 ── -->
+<div class="sec" id="sec-strategy">
+  <div class="eyebrow">04 — Strategy</div>
+  <h2 class="sec-h">핵심 전략</h2>
+  <p class="sec-p">파일럿을 성공시키는 데 집중해야 할 딱 4가지</p>
+  <div class="rule"></div>
+
+  <div class="card">
+    <div class="strat-item">
+      <div class="strat-num">1</div>
+      <div class="strat-body">
+        <div class="strat-title">세팅 기준을 "찐 캠퍼 인정 수준"으로 — 타깃 설정이 전략</div>
+        <ul class="strat-desc">
+          <li>핵심 타깃은 캠핑을 이미 아는 사람. 매주 가고 싶지만 현실적으로 못 가는 캠퍼</li>
+          <li>"이거 세팅 진짜다" 소리가 나와야 한다 — 장비 브랜드·배치·디테일 모두 타협 없이</li>
+          <li>찐 캠퍼 기준을 통과하면 미경험자는 자동으로 만족. 역은 성립 안 함</li>
+          <li>캠핑 커뮤니티(캠핑인, 네이버 카페 등) 타깃 마케팅 병행 — 찐 캠퍼가 퍼뜨리면 신뢰도 다름</li>
+          <li>미경험자에겐 "캠핑이 이런 거구나"의 첫 경험 제공 — SNS 공유율 가장 높은 그룹</li>
+        </ul>
+      </div>
+    </div>
+    <div class="strat-item">
+      <div class="strat-num">2</div>
+      <div class="strat-body">
+        <div class="strat-title">사진 한 장이 예약을 만든다 — 세팅이 마케팅</div>
+        <ul class="strat-desc">
+          <li>텐트 내외부 포토스팟 2~3개 사전 설계. 찍으면 바로 올리고 싶은 구도</li>
+          <li>인스타 계정 먼저 만들어서 오픈 전 팔로워 확보 시작</li>
+          <li>체험단 3~5명 초대해서 콘텐츠 먼저 쌓기 (오픈 전 선투자)</li>
+          <li>#호텔불멍 #옥상캠핑 #도심캠핑 핵심 해시태그 선점</li>
+        </ul>
+      </div>
+    </div>
+    <div class="strat-item">
+      <div class="strat-num">3</div>
+      <div class="strat-body">
+        <div class="strat-title">호텔 투숙객 = 가장 쉬운 첫 고객</div>
+        <ul class="strat-desc">
+          <li>체크인 시 루프탑 캠핑 안내 카드 제공. QR 예약 연결</li>
+          <li>투숙객 전용 10~20% 할인 or 우선 예약권 부여</li>
+          <li>프런트 데스크 직원이 자연스럽게 추천하도록 인센티브 설계</li>
+          <li>호텔 OTA 페이지에 루프탑 캠핑 패키지 별도 등록</li>
+        </ul>
+      </div>
+    </div>
+    <div class="strat-item">
+      <div class="strat-num">4</div>
+      <div class="strat-body">
+        <div class="strat-title">일몰 슬롯을 핵심 상품으로 — 희소성 설계</div>
+        <ul class="strat-desc">
+          <li>일몰 시간대는 하루 최대 1~2슬롯. 수량 제한이 곧 가치</li>
+          <li>주말 일몰 슬롯 프리미엄 요금 별도 적용 (평일 대비 1.5배)</li>
+          <li>기념일·프로포즈 패키지 별도 운영 (꽃장식·와인 추가)</li>
+          <li>"오늘 잔여석 1동" 형태의 SNS 스토리로 긴장감 조성</li>
+        </ul>
+      </div>
+    </div>
+    <div class="strat-item">
+      <div class="strat-num">5</div>
+      <div class="strat-body">
+        <div class="strat-title">예약·운영 최대한 단순하게 — 사람 안 붙이고 돌아가게</div>
+        <ul class="strat-desc">
+          <li>네이버 예약 or 카카오 예약으로 결제까지 자동화</li>
+          <li>입장 시 직원 최소 개입. 세팅 완료 상태로 맞이하는 구조</li>
+          <li>운영 체크리스트 단순화: 세팅 30분 / 정리 30분 목표</li>
+          <li>파트타임 1명이 2~3동 관리 가능한 시스템으로 설계</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── 05 리스크 ── -->
+<div class="sec" id="sec-risk">
+  <div class="eyebrow">05 — Risk</div>
+  <h2 class="sec-h">리스크 & 대응</h2>
+  <p class="sec-p">미리 알고 설계하면 절반은 막을 수 있다</p>
+  <div class="rule"></div>
+
+  <div class="risk-item high">
+    <div class="risk-hd">
+      <span class="risk-tag high">High</span>
+      <span class="risk-title">🌧️ 날씨 — 수익 예측의 최대 변수</span>
+    </div>
+    <div class="risk-body">서울 연간 우천일 약 110일. 야외 운영이라 비·강풍 시 전면 취소. 수익 계획 전체를 흔들 수 있음.</div>
+    <div class="risk-sol">방수 타프/쉘터 구조 필수 설치 (소나기 대비). 우천 24시간 전 무료 취소 정책 명확화. 완전 취소 시 호텔 라운지 대체 옵션 준비. 날씨 캘린더 기반 성수기 집중 운영.</div>
+  </div>
+
+  <div class="risk-item mid">
+    <div class="risk-hd">
+      <span class="risk-tag mid">Mid</span>
+      <span class="risk-title">🪵 미니 화목난로 — 일반 화로대보다 유리하지만 확인 필요</span>
+    </div>
+    <div class="risk-body">
+      미니 화목난로(연통 구조)는 불티가 밖으로 튀지 않고 연기가 위로 빠지는 구조라 일반 개방형 화로대보다 안전. 그러나 옥상 설치 시 연통 방향·높이·주변 구조물과의 이격 거리 등 소방 기준 확인은 여전히 필요.
+    </div>
+    <div class="risk-sol">소방서 사전 상담 시 "연통 있는 밀폐형 화목난로"라고 명시해서 상담. 알리 화목난로 구매 전 제품 스펙(연통 길이·직경) 확정. 난로 주변 불연재 매트 설치. 소화기 2개 이상 비치 필수.</div>
+  </div>
+
+  <div class="risk-item mid">
+    <div class="risk-hd">
+      <span class="risk-tag mid">Mid</span>
+      <span class="risk-title">📉 시즌성 — 비수기 공백</span>
+    </div>
+    <div class="risk-body">한여름(7~8월 폭염)·한겨울(12~1월) 외부 체류 의향 급감. 가동률 하락으로 고정비 부담.</div>
+    <div class="risk-sol">여름: 야간 전용 쿨링 패키지 + 맥주 중심 구성. 겨울: 핫초코·전기담요·불멍 시즌 마케팅. 비수기 기업 단체 대관으로 전환 집중.</div>
+  </div>
+
+  <div class="risk-item mid">
+    <div class="risk-hd">
+      <span class="risk-tag mid">Mid</span>
+      <span class="risk-title">😤 소음 민원</span>
+    </div>
+    <div class="risk-body">야외 운영 특성상 인접 건물·객실 소음 민원 발생 가능. 영업 제한으로 이어질 수 있음.</div>
+    <div class="risk-sol">운영 종료 시간 22시 이전 명시. 음악 사용 제한 or 이어폰 사용 안내. 입장 시 소음 규정 동의 절차.</div>
+  </div>
+
+  <div class="risk-item low">
+    <div class="risk-hd">
+      <span class="risk-tag low">Low</span>
+      <span class="risk-title">🔒 장비 파손·분실</span>
+    </div>
+    <div class="risk-body">고가 캠핑 장비 고객 과실 파손 또는 분실. 비용 분쟁 가능.</div>
+    <div class="risk-sol">예약 시 보증금 징수. 체크아웃 시 장비 확인 체크리스트. 영업배상책임보험 가입 (월 3~5만원).</div>
+  </div>
+</div>
+
+<!-- ── 06 확장 계획 ── -->
+<div class="sec" id="sec-expand">
+  <div class="eyebrow">06 — Expansion</div>
+  <h2 class="sec-h">호텔 루프탑에서 플랫폼으로</h2>
+  <p class="sec-p">파일럿 수익 검증 → 모델 표준화 → 호텔 대상 위탁 운영 확장</p>
+  <div class="rule"></div>
+
+  <div class="phase-row">
+    <div class="phase-item">
+      <div class="phase-dot">1</div>
+      <div class="phase-label">Phase 1</div>
+      <div class="phase-title">파일럿 검증</div>
+      <div class="phase-body">돈깨비 호텔 루프탑에서 운영 모델·요금·선호 슬롯 검증. 리뷰·데이터 축적.</div>
+    </div>
+    <div class="phase-item">
+      <div class="phase-dot">2</div>
+      <div class="phase-label">Phase 2</div>
+      <div class="phase-title">표준 KIT화</div>
+      <div class="phase-body">세팅·운영·마케팅 매뉴얼 표준화. 수익 증명서 데이터 정리. 타 호텔 영업 자료 완성.</div>
+    </div>
+    <div class="phase-item">
+      <div class="phase-dot dim">3</div>
+      <div class="phase-label dim">Phase 3</div>
+      <div class="phase-title">호텔 위탁 확장</div>
+      <div class="phase-body">서울 핵심 입지 호텔 대상 위탁 운영 영업. 세팅비 투자 or 수익 배분 계약.</div>
+    </div>
+  </div>
+
+  <div class="expand-row">
+    <div class="expand-box">
+      <div class="eb-label">Option A</div>
+      <div class="eb-title">위탁 운영 모델</div>
+      <div class="eb-body">
+        세팅·운영·마케팅 전부 담당.<br>
+        호텔은 공간만 제공.<br>
+        매출의 25~35% 호텔 배분.<br>
+        <br>
+        장점: 지속 운영 수익<br>
+        단점: 운영 리소스 필요
+      </div>
+    </div>
+    <div class="expand-box mid">
+      <div class="eb-label">추천 순서</div>
+      <div class="eb-title">파일럿 → A → B</div>
+      <div class="eb-body">
+        파일럿으로 수익 검증 후<br>
+        위탁 운영으로 스케일업,<br>
+        이후 KIT 판매 병행.
+      </div>
+    </div>
+    <div class="expand-box">
+      <div class="eb-label">Option B</div>
+      <div class="eb-title">세팅 KIT 판매</div>
+      <div class="eb-body">
+        장비 패키지 + 운영 매뉴얼 판매.<br>
+        호텔이 직접 운영.<br>
+        일회성 수익 + 컨설팅 추가.<br>
+        <br>
+        장점: 빠른 확장 속도<br>
+        단점: 운영 수익 없음
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── 07 실행 순서 ── -->
+<div class="sec" id="sec-action">
+  <div class="eyebrow">07 — Action Plan</div>
+  <h2 class="sec-h">지금 당장 해야 할 것들</h2>
+  <p class="sec-p">파일럿 오픈까지 순서대로 처리해야 할 체크리스트</p>
+  <div class="rule"></div>
+
+  <div class="card">
+    <div style="font-size:12px;font-weight:700;color:var(--amber);margin-bottom:16px;letter-spacing:1px">🔴 BEFORE ANYTHING ELSE — 이것부터</div>
+    <div class="chk-item">
+      <div class="chk-icon">🚒</div>
+      <div class="chk-body">
+        <div class="chk-title">소방서 사전 상담</div>
+        <div class="chk-desc">화로대 사용 가능 여부 확인. 관할 소방서 예방과 방문. 무료. 이게 결정되면 장비 세팅 방향이 확정됨.</div>
+      </div>
+    </div>
+    <div class="chk-item">
+      <div class="chk-icon">📱</div>
+      <div class="chk-body">
+        <div class="chk-title">인스타 계정 개설 (지금 바로)</div>
+        <div class="chk-desc">핵심 계정명·해시태그 선점. 오픈 전 팔로워 500명 목표. 세팅 과정 비하인드 콘텐츠부터 올리기.</div>
+      </div>
+    </div>
+    <div class="chk-item">
+      <div class="chk-icon">🛡️</div>
+      <div class="chk-body">
+        <div class="chk-title">영업배상책임보험 가입</div>
+        <div class="chk-desc">손님 사고 시 보상. 월 3~5만원. 미가입 상태로 손님 받으면 안 됨. 오픈 전 필수.</div>
+      </div>
+    </div>
+
+    <div style="font-size:12px;font-weight:700;color:var(--stone);margin:20px 0 16px;letter-spacing:1px">🟡 SETUP — 세팅 단계</div>
+    <div class="chk-item">
+      <div class="chk-icon">🏕️</div>
+      <div class="chk-body">
+        <div class="chk-title">장비 확정 및 발주</div>
+        <div class="chk-desc">텐트 1동 세팅 구성 확정. 해외 직구 포함 시 배송 4~6주 감안. 소방 상담 결과 반영해서 화로대 종류 결정.</div>
+      </div>
+    </div>
+    <div class="chk-item">
+      <div class="chk-icon">📋</div>
+      <div class="chk-body">
+        <div class="chk-title">운영 매뉴얼 작성</div>
+        <div class="chk-desc">세팅 순서·체크리스트·청소 기준·응대 스크립트. 파트타임 1명이 교육 2시간 만에 운영 가능한 수준으로.</div>
+      </div>
+    </div>
+    <div class="chk-item">
+      <div class="chk-icon">🗓️</div>
+      <div class="chk-body">
+        <div class="chk-title">예약 시스템 세팅</div>
+        <div class="chk-desc">네이버 예약 or 카카오 예약 채널 개설. 요금 · 슬롯 · 취소 정책 결정. 결제 자동화.</div>
+      </div>
+    </div>
+
+    <div style="font-size:12px;font-weight:700;color:var(--stone);margin:20px 0 16px;letter-spacing:1px">🟢 LAUNCH — 오픈 단계</div>
+    <div class="chk-item">
+      <div class="chk-icon">🎯</div>
+      <div class="chk-body">
+        <div class="chk-title">소프트 오픈 (체험단)</div>
+        <div class="chk-desc">인플루언서·블로거 3~5명 초대. 콘텐츠 먼저 쌓기. 정식 오픈 전 리뷰 20개 이상 목표.</div>
+      </div>
+    </div>
+    <div class="chk-item">
+      <div class="chk-icon">🚀</div>
+      <div class="chk-body">
+        <div class="chk-title">정식 오픈 + 데이터 수집</div>
+        <div class="chk-desc">가동률·선호 슬롯·F&B 추가 비율·리뷰 수집. 1~2개월 데이터가 확장 영업 자료가 됨.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="final">
+    <div class="final-q">
+      "장비 고르는 건 나중에.<br>
+      소방서 가는 게 먼저고,<br>
+      <span class="final-em">인스타 계정 만드는 건 오늘 해야 한다."</span>
+    </div>
+    <div style="font-size:11px;color:rgba(245,239,228,0.3);margin-top:16px">파일럿 성공 = 숫자 확보 = 다음 호텔 영업 가능</div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const ids=['sec-concept','sec-model','sec-revenue','sec-strategy','sec-risk','sec-expand','sec-action'];
+const btns=document.querySelectorAll('.nav-btn');
+
+function go(id){
+  document.getElementById('sec-'+id)?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+window.addEventListener('scroll',()=>{
+  let cur=0;
+  ids.forEach((id,i)=>{
+    const el=document.getElementById(id);
+    if(el&&el.getBoundingClientRect().top<140)cur=i;
+  });
+  btns.forEach((b,i)=>b.classList.toggle('on',i===cur));
+});
+</script>
+</body>
+</html>
